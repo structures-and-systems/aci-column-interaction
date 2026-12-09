@@ -1,7 +1,7 @@
 import {
-  calculatePmCapacityPoint,
-  type PmCapacityInput,
-  type PmCapacityPoint,
+  capacityPoint,
+  type CapacityInput,
+  type CapacityPoint,
 } from "../core/index.ts";
 import {
   resolveReinforcement,
@@ -9,7 +9,7 @@ import {
 } from "../reinforcement/resolution.ts";
 
 /** Complete core input excluding the neutral-axis depth for diagram iteration. */
-export type PmCapacityBaseInput = Omit<PmCapacityInput, "neutralAxisDepth">;
+export type PmCapacityBaseInput = Omit<CapacityInput, "neutralAxisDepth">;
 
 /**
  * Single-point input that accepts physical layers instead of pre-resolved
@@ -17,7 +17,7 @@ export type PmCapacityBaseInput = Omit<PmCapacityInput, "neutralAxisDepth">;
  * derives this bound from the section and does not accept a separate one.
  */
 export interface LayerBasedPmCapacityInput
-  extends Omit<PmCapacityInput, "tensionSteel" | "compressionSteel"> {
+  extends Omit<CapacityInput, "tensionSteel" | "compressionSteel"> {
   readonly reinforcement: Omit<ReinforcementGroups, "sectionDepth">;
 }
 
@@ -42,16 +42,16 @@ const validateNeutralAxisDepths = (
  * single-point core. It does not alter material or calculation assumptions,
  * and always derives layer bounds from the supplied section.
  */
-export const calculatePmCapacityPointFromLayers = (
+export const capacityPointFromLayers = (
   input: LayerBasedPmCapacityInput,
-): PmCapacityPoint => {
+): CapacityPoint => {
   const { reinforcement, ...capacityInput } = input;
   const resolvedReinforcement = resolveReinforcement({
     ...reinforcement,
     sectionDepth: capacityInput.section.depth,
   });
 
-  return calculatePmCapacityPoint({
+  return capacityPoint({
     ...capacityInput,
     ...resolvedReinforcement,
   });
@@ -66,11 +66,11 @@ export const calculatePmCapacityPointFromLayers = (
 export const calculateInteractionDiagram = (
   baseInput: PmCapacityBaseInput,
   neutralAxisDepths: readonly number[],
-): readonly PmCapacityPoint[] => {
+): readonly CapacityPoint[] => {
   validateNeutralAxisDepths(neutralAxisDepths);
 
   return neutralAxisDepths.map((neutralAxisDepth) =>
-    calculatePmCapacityPoint({
+    capacityPoint({
       ...baseInput,
       neutralAxisDepth,
     }),

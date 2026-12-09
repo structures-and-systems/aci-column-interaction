@@ -1,12 +1,19 @@
-# ACI Column Interaction
+---
+type: Reference
+title: ACI Column Interaction Project
+description: Extract and calculate reinforced-concrete column P-M interaction points.
+tags: [reference, guide]
+---
 
-## Project purpose
+# ACI Column Interaction Project
+
+## Project Purpose
 
 This project extracts the engineering capability behind an Excel/VBA reinforced-concrete column-design tool. Given section data, material properties, reinforcement information, and a neutral-axis position, the core should calculate one axial-force/moment (P-M) capacity point. A caller can later evaluate a set of neutral-axis positions to form an interaction diagram.
 
 The original automation made it practical to explore more reinforcement alternatives. Preserve that outcome: the project supports better engineering decisions by making the design space inexpensive to evaluate, not merely by reproducing a spreadsheet.
 
-## Architecture
+## Current Codebase Architecture
 
 - Keep the engineering engine independent of Excel, a UI, a terminal, file formats, and other integrations.
 - Use explicit, structured input and output contracts. JSON, CSV, or another client format belongs outside the core.
