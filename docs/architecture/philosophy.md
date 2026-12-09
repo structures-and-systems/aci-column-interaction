@@ -4,6 +4,10 @@ title: Architecture Philosophy
 description: Core principles and guiding rules for the architecture of the codebase.
 status: draft
 tags: [architecture, rules, philosophy]
+generated: { by: copilot-cli/1.0.109, at: 2026-12-09T04:59:22.545Z }
+sources:
+  - resource: ../../.github/copilot-instructions.md
+    title: Repository Copilot instructions
 ---
 
 # Architecture Philosophy
@@ -21,6 +25,11 @@ can rely on code further in, but not the other way round.
 Read each arrow as **depends on**, not **sends data to**. A result flows out
 to a report, but only the reporting code needs to know how to display it.
 The calculation can run without a report.
+
+See [component responsibilities](overview.md) for the current dependency map
+and [project purpose](../author-notes/project-overview.md) for scope. The
+principles below are architectural requirements, not a claim that every current
+module is complete or conforms without qualification.
 
 ## Core Principles
 
